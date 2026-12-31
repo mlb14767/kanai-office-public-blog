@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "enabled": false,
+  "legacy_x_writers_paused": false,
+  "timezone": "Asia/Tokyo",
+  "hour": 9,
+  "queue_days": 3,
+  "handle": "moneywelloffice",
+  "blocked_slugs": ["keishin-machinery-nagano"],
+  "priority_slugs": ["immigration-arrival-forms-2027-01-29"],
+  "reserved_posts": [
+    {
+      "slug": "construction-license-renewal-nagano",
+      "due_at": "2027-01-02T09:00:00+09:00",
+      "text": "【長野県の建設業者の皆さまへ】\n建設業許可の更新は、満了日の3か月前から受付、申請は30日前まで。過去5年分の決算変更届と、役員・営業所・技術者の変更を早めに確認しましょう。\n確認の順番と提出先を、金井事務所の公式ブログにまとめました。"
+    }
+  ]
+}

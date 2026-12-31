@@ -1,0 +1,79 @@
+name: Blog X daily (Buffer)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/buffer-x.yml'
+      - 'scripts/buffer_x.py'
+      - 'tests/test_buffer_x.py'
+      - 'automation/x-buffer.json'
+  schedule:
+    # 06:17 and 12:17 Asia/Tokyo. Buffer itself publishes at 09:00 JST.
+    - cron: '17 21 * * *'
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check = read only; sync = reserve posts after cutover'
+        type: choice
+        required: true
+        default: check
+        options: [check, sync]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-buffer-x
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Test scheduling and duplicate prevention (no external calls)
+        run: python3 -m unittest discover -s tests -v
+      - name: Preview only (no Buffer request)
+        run: |
+          python3 scripts/buffer_x.py plan > /tmp/buffer-plan.txt
+          cat /tmp/buffer-plan.txt
+          printf '### Preview only; no posts sent\n\n' >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/buffer-plan.txt >> "$GITHUB_STEP_SUMMARY"
+  delivery:
+    needs: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check connection or refill Buffer reservations
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          REQUESTED_MODE: ${{ inputs.mode }}
+        shell: bash
+        run: |
+          if [ -z "$BUFFER_API_KEY" ]; then
+            printf 'SETUP PENDING: BUFFER_API_KEY has not been configured. No Buffer connection or posting test performed.\n' | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          delivery_mode=check
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            delivery_mode="$REQUESTED_MODE"
+          elif [ "$EVENT_NAME" = schedule ]; then
+            if python3 -c 'import json; c=json.load(open("automation/x-buffer.json")); raise SystemExit(0 if c["enabled"] and c["legacy_x_writers_paused"] else 1)'; then
+              delivery_mode=sync
+            fi
+          fi
+          set -o pipefail
+          python3 scripts/buffer_x.py "$delivery_mode" 2>&1 | tee /tmp/buffer-result.txt
+          cat /tmp/buffer-result.txt >> "$GITHUB_STEP_SUMMARY"
