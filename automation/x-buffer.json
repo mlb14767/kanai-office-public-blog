@@ -1,13 +1,17 @@
 {
   "schemaVersion": 1,
-  "enabled": false,
-  "legacy_x_writers_paused": false,
+  "enabled": true,
+  "legacy_x_writers_paused": true,
   "timezone": "Asia/Tokyo",
   "hour": 9,
   "queue_days": 3,
   "handle": "moneywelloffice",
-  "blocked_slugs": ["keishin-machinery-nagano"],
-  "priority_slugs": ["immigration-arrival-forms-2027-01-29"],
+  "blocked_slugs": [
+    "keishin-machinery-nagano"
+  ],
+  "priority_slugs": [
+    "immigration-arrival-forms-2027-01-29"
+  ],
   "reserved_posts": [
     {
       "slug": "construction-license-renewal-nagano",
