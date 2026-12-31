@@ -69,7 +69,7 @@ jobs:
           delivery_mode=check
           if [ "$EVENT_NAME" = workflow_dispatch ]; then
             delivery_mode="$REQUESTED_MODE"
-          elif [ "$EVENT_NAME" = schedule ]; then
+          elif [ "$EVENT_NAME" = schedule ] || [ "$EVENT_NAME" = push ]; then
             if python3 -c 'import json; c=json.load(open("automation/x-buffer.json")); raise SystemExit(0 if c["enabled"] and c["legacy_x_writers_paused"] else 1)'; then
               delivery_mode=sync
             fi

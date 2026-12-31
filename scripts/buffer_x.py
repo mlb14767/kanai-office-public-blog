@@ -128,19 +128,21 @@ class Buffer:
         return data["data"]
 
     def connect(self, handle):
-        orgs = self.query("query { account { organizations { id } } }")["account"]["organizations"]
+        orgs = self.query("query { account { organizations { id limits { scheduledPosts channels } } } }")["account"]["organizations"]
         matches = []
         for org in orgs:
             query = "query { channels(input: {organizationId: %s}) {id name service externalLink isDisconnected isLocked isQueuePaused} }" % json.dumps(org["id"])
             for ch in self.query(query)["channels"]:
                 if ch["service"] == "twitter" and ch["name"].lstrip("@").lower() == handle:
                     ch["organizationId"] = org["id"]
+                    ch["limits"] = org["limits"]
                     matches.append(ch)
         if len(matches) != 1:
             raise Stop("Exactly one connected X @moneywelloffice channel is required")
         ch = matches[0]
         if ch["isDisconnected"] or ch["isLocked"] or ch["isQueuePaused"]:
             raise Stop("Buffer X channel is disconnected, locked or paused")
+        print("Buffer limits: " + json.dumps(ch["limits"]))
         return ch
 
     def posts(self, channel):
@@ -281,7 +283,7 @@ def record_for(post, previous):
     if post.get("schedulingType") != "automatic":
         raise Stop("Unexpected reminder-based Buffer post; inspect manually")
     if post["status"] == "sent":
-        if not re.fullmatch(r"https://(?:x|twitter)\.com/(?:moneywelloffice|i/web)/status/\d+", post.get("externalLink") or ""):
+        if not re.fullmatch(r"https://(?:x|twitter)\.com/(?:moneywelloffice|i|i/web)/status/\d+", post.get("externalLink") or ""):
             raise Stop("Buffer says sent, but the public X URL is unverified")
         status = "published"
     elif post["status"] == "scheduled":
@@ -340,6 +342,9 @@ def run(mode, repo, buffer, now):
         channel = buffer.connect(config["handle"])
         remote = buffer.posts(channel)
         print("Buffer connection verified: X @moneywelloffice")
+        print("Buffer existing posts: " + json.dumps([
+            {k: p.get(k) for k in ("id", "status", "dueAt", "externalLink")}
+            for p in remote], ensure_ascii=False))
     if mode == "sync":
         if not config["enabled"] or not config["legacy_x_writers_paused"]:
             raise Stop("Cutover is not enabled; old X writers must be paused first")
