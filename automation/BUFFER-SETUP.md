@@ -1,10 +1,15 @@
 # 毎朝9時のブログ→X配信
 
-現在は実装・模擬試験済み、Bufferの本人登録・接続待ちです。`x-buffer.json` の
-`enabled` と `legacy_x_writers_paused` はともに false です。
-Secretを保存しただけでは投稿しません。旧配信停止と接続確認後に切り替えます。
+2026年12月31日21時44分JSTに稼働開始しました。`x-buffer.json` の
+`enabled` と `legacy_x_writers_paused` はともに true です。
+本人によるX連携・Secret保存後、Buffer接続、無料枠相当の上限（3チャンネル・予約10件）、
+既存Xの全3投稿、旧配信の予約・処理中・承認待ち0件を確認し、旧土曜X配信と補完を停止しました。
+1月1日・2日・3日の各09:00 JSTをBufferに予約済みです。1月1日は入管記事、
+1月2日は承認済み原稿の建設業許可更新記事、1月3日は相談準備記事です。
+実投稿はまだ未確認です。2027年1月1日09:15 JSTに初回確認を設定しました。
+実行記録：https://github.com/mlb14767/kanai-office-public-blog/actions/runs/52966829737
 
-## 金井様が行う作業
+## 初期登録手順（2026年12月31日・完了済み）
 
 1. https://buffer.com/ で Free アカウントを作成し、メール認証を完了。
    Channels → Connect Channel → X から **@moneywelloffice** を連携。
@@ -22,7 +27,7 @@ Bufferの投稿スケジュールを手入力する必要はありません。�
 UTCに換算して日時指定予約します。Bufferの画面上のタイムゾーンはTokyoにすると確認が容易です。
 Xチャンネルのキューは一時停止しないでください。
 
-## 担当者の接続試験・切替手順
+## 接続試験・切替手順（1〜3は完了、実投稿は配信後に確認）
 
 1. Actions → `Blog X daily (Buffer)` → Run workflow → `check`。
    API接続、対象がXの `moneywelloffice` 一つであること、キューの有効性、
