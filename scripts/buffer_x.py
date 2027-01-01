@@ -283,7 +283,7 @@ def record_for(post, previous):
     if post.get("schedulingType") != "automatic":
         raise Stop("Unexpected reminder-based Buffer post; inspect manually")
     if post["status"] == "sent":
-        if not re.fullmatch(r"https://(?:x|twitter)\.com/(?:moneywelloffice|i|i/web)/status/\d+", post.get("externalLink") or ""):
+        if not re.fullmatch(r"https://(?:x|twitter)\.com/(?:moneywelloffice|2137021927323799553|i|i/web)/status/\d+", post.get("externalLink") or ""):
             raise Stop("Buffer says sent, but the public X URL is unverified")
         status = "published"
     elif post["status"] == "scheduled":
