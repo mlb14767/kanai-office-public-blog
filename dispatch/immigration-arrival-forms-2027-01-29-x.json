@@ -5,6 +5,8 @@
   "due_at": "2027-01-01T00:00:00Z",
   "platform": "x",
   "provider": "buffer",
-  "status": "scheduled",
-  "buffer_post_id": "6b364e190ddb17bb3e6ac5cf"
+  "status": "published",
+  "buffer_post_id": "6b364e190ddb17bb3e6ac5cf",
+  "url": "https://x.com/2137021927323799553/status/2138787652497195477",
+  "sent_at": "2027-01-01T00:01:27.951Z"
 }
