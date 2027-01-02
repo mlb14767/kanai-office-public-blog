@@ -5,5 +5,6 @@
   "due_at": "2027-01-05T00:00:00Z",
   "platform": "x",
   "provider": "buffer",
-  "status": "pending"
+  "status": "scheduled",
+  "buffer_post_id": "6b3842185871fb99d5b445d9"
 }
