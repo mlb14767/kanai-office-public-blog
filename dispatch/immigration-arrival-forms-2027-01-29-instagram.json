@@ -1,0 +1,19 @@
+{
+  "slug": "immigration-arrival-forms-2027-01-29",
+  "platform": "instagram",
+  "status": "precheck_failed",
+  "article_url": "https://moneywell-kanai-office-ueda.jp/blog/article/?slug=immigration-arrival-forms-2027-01-29",
+  "checked_at": "2027-01-02T11:01:56+09:00",
+  "failure_stage": "precheck",
+  "reason": "Weekly Instagram limit already used by employment-conditions-notice-checklist (2026-12-29 JST); production article and gazette PDF could not be independently read; no send attempted.",
+  "send_attempted": false,
+  "confirmed_not_sent": true,
+  "retryable": true,
+  "retry_after": "2027-01-09T11:00:00+09:00",
+  "prior_week_post_url": "https://www.instagram.com/p/DhgqYKXKjkF/",
+  "x_url": "https://x.com/2137021927323799553/status/2138787652497195477",
+  "sources": [
+    "https://www.kanpo.go.jp/20261228/20261228g00282/pdf/20261228g00282full00010184.pdf#page=2",
+    "https://www.moj.go.jp/isa/immigration/procedures/translation.html"
+  ]
+}
